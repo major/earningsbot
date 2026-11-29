@@ -1,7 +1,7 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # 🏗️ Stage 1: build a self-contained virtual environment with uv.
-FROM python:3.15-slim-trixie AS builder
+FROM python:3.15-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS builder
 
 # 📌 Pinned uv version. Keep it in step with the uv_build range in pyproject.toml.
 COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /uvx /bin/
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # 🚀 Stage 2: the small runtime image. It has no uv and no source tree.
 # 🧩 Same base image as the builder, so the venv's python symlink still resolves.
-FROM python:3.15-slim-trixie
+FROM python:3.15-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 
 LABEL org.opencontainers.image.title="earningsbot" \
       org.opencontainers.image.description="Polls SEC EDGAR for 8-K earnings filings and posts alerts to Discord."
