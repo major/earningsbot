@@ -33,10 +33,10 @@ jobs:
       # 🗂️ We do not cache .ruff_cache or .pytest_cache. Their freshness checks depend on file
       # 🕒 mtimes, and a fresh checkout resets those, so a restored cache would rarely hit.
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           # 📌 Keep this version in sync with the uv pin in the Containerfile.
-          version: "0.13.9"
+          version: "0.13.10"
           enable-cache: true
           # 🐍 Python comes from .python-version (3.15). cache-python keeps the managed install.
           cache-python: true
